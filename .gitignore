@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Backups e dumps de banco (NÃO versionar dados de produção)
+*.bak
+*.bak-*
+*.sql
+*.sql.gz
+*.dump
+backups/
+database/
+
+# Ambiente local
+.env
+
+# Dados de runtime montados em volumes
+odoo-data/
+db-data/
+
+# Editores / SO
+.idea/
+.vscode/
+.DS_Store

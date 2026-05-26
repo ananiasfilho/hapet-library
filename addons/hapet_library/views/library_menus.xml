@@ -1,0 +1,25 @@
+<odoo>
+    <menuitem id="menu_hapet_library_root" name="Biblioteca" sequence="10" />
+    <menuitem id="menu_hapet_book" name="Livros" parent="menu_hapet_library_root" sequence="1"
+              action="action_hapet_book_tree" />
+    <menuitem id="menu_hapet_loan" name="Locações" parent="menu_hapet_library_root" sequence="2"
+              action="action_hapet_loan_tree" />
+    <menuitem id="menu_hapet_resident" name="Moradores" parent="menu_hapet_library_root" sequence="3"
+              action="action_hapet_resident_tree" />
+    <menuitem id="menu_hapet_config_root" name="Configurações" parent="menu_hapet_library_root" sequence="20"/>
+    <menuitem id="menu_hapet_author" name="Autores" parent="menu_hapet_config_root" sequence="1"
+              action="action_hapet_author_tree" />
+    <menuitem id="menu_hapet_publisher" name="Editoras" parent="menu_hapet_config_root" sequence="2"
+              action="action_hapet_publisher_tree" />
+    <menuitem id="menu_hapet_shelf" name="Estantes" parent="menu_hapet_config_root" sequence="3"
+              action="action_hapet_shelf_tree" />
+    <menuitem id="menu_hapet_rack" name="Prateleiras" parent="menu_hapet_config_root" sequence="4"
+              action="action_hapet_rack_tree" />
+    <menuitem id="menu_hapet_age_group" name="Faixas Etárias" parent="menu_hapet_config_root" sequence="5"
+              action="action_hapet_age_group_tree" />
+    <menuitem id="menu_hapet_book_category" name="Categorias" parent="menu_hapet_config_root" sequence="6"
+              action="action_hapet_book_category_tree" />
+    <menuitem id="menu_hapet_dashboard" name="Painel" parent="menu_hapet_library_root" sequence="0" 
+              action="action_hapet_dashboard"/>
+
+</odoo>

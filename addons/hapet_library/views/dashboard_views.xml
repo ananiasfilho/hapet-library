@@ -1,0 +1,51 @@
+<odoo>
+    <record id="view_hapet_dashboard_kanban" model="ir.ui.view">
+        <field name="name">hapet.library.dashboard.kanban</field>
+        <field name="model">hapet.library.dashboard</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="o_kanban_record">
+                            <h2>Total de Livros: <t t-esc="record.total_books.value"/></h2>
+                            <h3>10 Livros Mais Locados:</h3>
+                            <ul>
+                                <t t-foreach="record.top_books_ids.raw_value" t-as="book">
+                                    <li>
+                                        <t t-esc="kanban.env['hapet.book'].browse(book).name"/>
+                                    </li>
+                                </t>
+                            </ul>
+                            <h3>Livros Atrasados:</h3>
+                            <ul>
+                                <t t-foreach="record.late_loans_ids.raw_value" t-as="loan">
+                                    <li>
+                                        <t t-esc="kanban.env['hapet.loan'].browse(loan).book_id.name"/> 
+                                        (de <t t-esc="kanban.env['hapet.loan'].browse(loan).resident_id.name"/>)
+                                    </li>
+                                </t>
+                            </ul>
+                            <h3>Devolução Hoje:</h3>
+                            <ul>
+                                <t t-foreach="record.today_loans_ids.raw_value" t-as="loan">
+                                    <li>
+                                        <t t-esc="kanban.env['hapet.loan'].browse(loan).book_id.name"/>
+                                        (de <t t-esc="kanban.env['hapet.loan'].browse(loan).resident_id.name"/>)
+                                    </li>
+                                </t>
+                            </ul>
+                            <h3>Top Locadores:</h3>
+                            <ol>
+                                <t t-foreach="record.top_residents_ids.raw_value" t-as="resident">
+                                    <li>
+                                        <t t-esc="kanban.env['hapet.resident'].browse(resident).name"/>
+                                    </li>
+                                </t>
+                            </ol>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Checar sintaxe Python
+        run: |
+          python -m compileall -q addons
+
+      - name: Checar XML bem-formado
+        run: |
+          python - <<'PY'
+          import glob, sys, xml.dom.minidom as m
+          erros = 0
+          for f in glob.glob("addons/**/*.xml", recursive=True):
+              try:
+                  m.parse(f)
+              except Exception as e:
+                  print(f"XML inválido: {f}: {e}")
+                  erros += 1
+          sys.exit(1 if erros else 0)
+          PY
+
+      - name: Validar manifest(s)
+        run: |
+          python - <<'PY'
+          import glob, ast, sys
+          erros = 0
+          for f in glob.glob("addons/**/__manifest__.py", recursive=True):
+              try:
+                  data = ast.literal_eval(open(f, encoding="utf-8").read())
+                  assert isinstance(data, dict) and data.get("name")
+              except Exception as e:
+                  print(f"Manifest inválido: {f}: {e}")
+                  erros += 1
+          sys.exit(1 if erros else 0)
+          PY

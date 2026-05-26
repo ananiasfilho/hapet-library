@@ -1,0 +1,41 @@
+<odoo>
+    <record id="view_hapet_resident_tree" model="ir.ui.view">
+        <field name="name">hapet.resident.tree</field>
+        <field name="model">hapet.resident</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="cpf"/>
+                <field name="birth_date"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_hapet_resident_form" model="ir.ui.view">
+        <field name="name">hapet.resident.form</field>
+        <field name="model">hapet.resident</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="code" readonly="1"/>
+                        <field name="name"/>
+                        <field name="cpf"/>
+                        <field name="birth_date"/>
+                        <field name="note"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_hapet_resident_search" model="ir.ui.view">
+        <field name="name">hapet.resident.search</field>
+        <field name="model">hapet.resident</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="cpf"/>
+            </search>
+        </field>
+    </record>
+</odoo>

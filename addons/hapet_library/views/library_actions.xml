@@ -1,0 +1,57 @@
+<odoo>
+    <record id="action_hapet_book_tree" model="ir.actions.act_window">
+        <field name="name">Livros</field>
+        <field name="res_model">hapet.book</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_hapet_book_search"/>
+    </record>
+    <record id="action_hapet_loan_tree" model="ir.actions.act_window">
+        <field name="name">Locações</field>
+        <field name="res_model">hapet.loan</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_hapet_loan_search"/>
+    </record>
+    <record id="action_hapet_resident_tree" model="ir.actions.act_window">
+        <field name="name">Moradores</field>
+        <field name="res_model">hapet.resident</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_hapet_resident_search"/>
+    </record>
+    <record id="action_hapet_author_tree" model="ir.actions.act_window">
+        <field name="name">Autores</field>
+        <field name="res_model">hapet.author</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="action_hapet_publisher_tree" model="ir.actions.act_window">
+        <field name="name">Editoras</field>
+        <field name="res_model">hapet.publisher</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="action_hapet_shelf_tree" model="ir.actions.act_window">
+        <field name="name">Estantes</field>
+        <field name="res_model">hapet.shelf</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="action_hapet_rack_tree" model="ir.actions.act_window">
+        <field name="name">Prateleiras</field>
+        <field name="res_model">hapet.rack</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="action_hapet_age_group_tree" model="ir.actions.act_window">
+        <field name="name">Faixas Etárias</field>
+        <field name="res_model">hapet.age.group</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="action_hapet_book_category_tree" model="ir.actions.act_window">
+        <field name="name">Categorias</field>
+        <field name="res_model">hapet.book.category</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="action_hapet_dashboard" model="ir.actions.act_window">
+        <field name="name">Painel</field>
+        <field name="res_model">hapet.library.dashboard</field>
+        <field name="view_mode">kanban</field>
+        <field name="target">main</field>
+        <field name="view_id" ref="view_hapet_dashboard_kanban"/>
+    </record>
+</odoo>

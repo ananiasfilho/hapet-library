@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hapet_book,hapet.book,model_hapet_book,base.group_user,1,1,1,1
+access_hapet_author,hapet.author,model_hapet_author,base.group_user,1,1,1,1
+access_hapet_publisher,hapet.publisher,model_hapet_publisher,base.group_user,1,1,1,1
+access_hapet_shelf,hapet.shelf,model_hapet_shelf,base.group_user,1,1,1,1
+access_hapet_rack,hapet.rack,model_hapet_rack,base.group_user,1,1,1,1
+access_hapet_age_group,hapet.age.group,model_hapet_age_group,base.group_user,1,1,1,1
+access_hapet_book_category,hapet.book.category,model_hapet_book_category,base.group_user,1,1,1,1
+access_hapet_resident,hapet.resident,model_hapet_resident,base.group_user,1,1,1,1
+access_hapet_loan,hapet.loan,model_hapet_loan,base.group_user,1,1,1,1
+access_hapet_library_dashboard,hapet.library.dashboard,model_hapet_library_dashboard,base.group_user,1,0,0,0
